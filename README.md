@@ -4,6 +4,14 @@ A professional air typing application using MediaPipe for accurate hand tracking
 
 ![Air Typing Demo](https://img.shields.io/badge/Python-3.11-blue) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Latest-green) ![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-red)
 
+<img width="1280" height="755" alt="image" src="https://github.com/user-attachments/assets/de2f74a7-b3c2-4bb0-b145-2a51232ce065" />
+<img width="1275" height="754" alt="image" src="https://github.com/user-attachments/assets/aa84f642-eea4-429f-a0c6-42354554d8df" />
+<img width="1275" height="750" alt="image" src="https://github.com/user-attachments/assets/9c42bda0-22f6-4144-8725-5a2a0ccb2041" />
+<img width="1278" height="761" alt="image" src="https://github.com/user-attachments/assets/7fc0e7ef-4b93-4b93-88ee-623b3262a8a8" />
+<img width="1277" height="755" alt="image" src="https://github.com/user-attachments/assets/3049166c-bc5b-416b-a4de-179e14729c69" />
+
+
+
 ## Features
 
 - ✨ **Accurate Hand Tracking** - MediaPipe-powered finger detection
