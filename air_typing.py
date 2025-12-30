@@ -1,3 +1,22 @@
+"""
+Air Typing - Hand Gesture Virtual Keyboard
+==========================================
+
+A professional air typing application using MediaPipe for accurate hand tracking.
+Type in the air and control your computer with intuitive hand gestures.
+
+Features:
+- Real-time hand tracking with MediaPipe
+- Virtual keyboard with pinch gesture typing
+- Mouse control mode with cursor movement
+- Visual feedback and professional UI
+- Types into any application
+
+Author: Upasan R K
+Repository: https://github.com/Upasan-R-K/Air-Typing
+License: MIT
+"""
+
 import cv2
 import mediapipe as mp
 import pyautogui
@@ -6,6 +25,15 @@ from collections import deque
 import time
 
 class AirTyping:
+    """
+    Air Typing Application - Hand Gesture Virtual Keyboard
+    
+    A professional application for typing in the air using hand gestures.
+    Uses MediaPipe for accurate hand tracking and OpenCV for UI rendering.
+    """
+    
+    VERSION = "1.0.0"
+    
     def __init__(self):
         # Initialize MediaPipe Hands
         self.mp_hands = mp.solutions.hands
@@ -153,19 +181,27 @@ class AirTyping:
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
         
         print("=" * 70)
-        print("Air Typing with MediaPipe - Hand Tracking")
+        print(f"Air Typing v{self.VERSION} - Hand Gesture Virtual Keyboard")
         print("=" * 70)
+        print("🎯 READY TO TYPE IN THE AIR!")
+        print("")
         print("INSTRUCTIONS:")
         print("  • Show your hand to the camera")
         print("  • Pinch index finger and thumb together to type/click")
         print("  • In keyboard mode: pinch over keys to type")
         print("  • In mouse mode: move index finger to control cursor")
-        print("=" * 70)
+        print("")
         print("CONTROLS:")
-        print("  'm' - Switch between keyboard and mouse mode")
-        print("  'c' - Clear typed text")
-        print("  'q' - Quit")
+        print("  M - Switch between keyboard and mouse mode")
+        print("  C - Clear typed text")
+        print("  Q - Quit application")
         print("=" * 70)
+        print("")
+        print("Starting camera... Please wait...")
+        print("")
+        
+        # Disable PyAutoGUI failsafe for better UX
+        pyautogui.FAILSAFE = False
         
         while True:
             ret, frame = cap.read()
@@ -368,7 +404,22 @@ class AirTyping:
         
         cap.release()
         cv2.destroyAllWindows()
+        print("\n" + "=" * 70)
+        print("✨ Air Typing session ended. Thank you for using Air Typing!")
+        print("=" * 70)
+
+def main():
+    """Main entry point for the Air Typing application."""
+    try:
+        app = AirTyping()
+        app.run()
+    except KeyboardInterrupt:
+        print("\n\n👋 Application closed by user. Goodbye!")
+    except Exception as e:
+        print(f"\n❌ Error: {e}")
+        print("Please check your camera connection and try again.")
+    finally:
+        cv2.destroyAllWindows()
 
 if __name__ == "__main__":
-    app = AirTyping()
-    app.run()
+    main()

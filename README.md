@@ -1,128 +1,121 @@
-# Air Typing with MediaPipe
+# Air Typing - Hand Gesture Virtual Keyboard
 
-A hand-tracking air typing application using MediaPipe for accurate finger detection.
+A professional air typing application using MediaPipe for accurate hand tracking. Type in the air and control your computer with hand gestures.
 
-## Quick Start
-
-### Step 1: Install Python 3.11
-
-Download and install Python 3.11 from: https://www.python.org/downloads/
-
-**Important:** Check "Add Python to PATH" during installation.
-
-### Step 2: Run Setup
-
-Double-click `setup.bat` or run:
-```bash
-setup.bat
-```
-
-This will:
-- Create a virtual environment with Python 3.11
-- Install all dependencies (OpenCV, MediaPipe, PyAutoGUI, NumPy)
-
-### Step 3: Run the App
-
-Double-click `run.bat` or run:
-```bash
-run.bat
-```
-
-## How to Use
-
-### Keyboard Mode (Default)
-1. Show your hand to the camera
-2. **Pinch** your index finger and thumb together
-3. Move your pinched fingers over a key
-4. The key will be **typed into any active application**!
-
-**Important:** Click on the application where you want to type (Notepad, Word, browser, etc.) before using the air keyboard. The text will be typed there!
-
-### Mouse Mode (Press 'm')
-1. Move your index finger to control the cursor
-2. **Pinch** to click
-3. Press 'm' to return to keyboard mode
-
-### New Features
-- ✨ **Types into any application** - Works with Notepad, Word, browsers, etc.
-- 🎨 **Beautiful UI** - Clean, modern keyboard design
-- 📊 **Pinch strength indicator** - Visual feedback bar
-- ⌨️ **Better keyboard layout** - Includes SPACE, BACKSPACE, ENTER
-- 💫 **Smooth animations** - Key press highlights
-
-## Controls
-
-- **Pinch** (index + thumb) - Type or click
-- **m** - Switch between keyboard and mouse mode
-- **c** - Clear typed text
-- **q** - Quit application
+![Air Typing Demo](https://img.shields.io/badge/Python-3.11-blue) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Latest-green) ![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-red)
 
 ## Features
 
-- ✅ Accurate hand tracking with MediaPipe
-- ✅ Virtual keyboard with numbers and letters
-- ✅ Mouse control mode
-- ✅ Pinch gesture detection
-- ✅ Real-time visual feedback
-- ✅ Smooth cursor movement
+- ✨ **Accurate Hand Tracking** - MediaPipe-powered finger detection
+- ⌨️ **Virtual Keyboard** - Type into any application
+- 🖱️ **Mouse Control** - Cursor control and clicking
+- 🎯 **Pinch Gestures** - Intuitive finger pinch detection
+- 📊 **Visual Feedback** - Real-time pinch strength indicator
+- 🎨 **Professional UI** - Clean, modern interface
 
-## Tips for Best Results
+## Quick Start
 
-1. **Good Lighting** - Ensure your room is well-lit
-2. **Clear Background** - Plain backgrounds work best
-3. **Distance** - Stay 1-2 feet from the camera
-4. **Pinch Clearly** - Make deliberate pinch gestures
-5. **One Hand** - Use one hand for best tracking
-
-## Troubleshooting
-
-### Python 3.11 not found
-- Make sure Python 3.11 is installed
-- Check "Add Python to PATH" was selected during installation
-- Restart your terminal/computer
-
-### MediaPipe won't install
-- Make sure you're using Python 3.11 (not 3.14)
-- Run: `py -3.11 --version` to verify
-- Try: `python -m pip install --upgrade pip`
-
-### Camera not working
-- Close other apps using the camera
-- Check camera permissions
-- Try unplugging and replugging (if external)
-
-### Hand not detected
-- Improve lighting
-- Move closer to camera
-- Make sure your whole hand is visible
-- Try a plain background
-
-## Requirements
-
-- Python 3.11
+### Prerequisites
+- Python 3.11 (MediaPipe compatibility)
 - Webcam
-- Windows (batch files provided)
+- Windows OS
 
-## Manual Installation
-
-If the batch files don't work:
-
+### Installation & Setup
 ```bash
-# Create virtual environment
+# 1. Clone the repository
+git clone https://github.com/Upasan-R-K/Air-Typing.git
+cd Air-Typing
+
+# 2. Run automated setup
+setup.bat
+
+# 3. Launch application
+run.bat
+```
+
+## Usage
+
+### Keyboard Mode (Default)
+1. Show your hand to the camera
+2. **Pinch** index finger and thumb together
+3. Move over virtual keys to type
+4. Text appears in any active application
+
+### Mouse Mode
+- Press **'M'** to switch to mouse mode
+- Move index finger to control cursor
+- Pinch to click
+- Press **'M'** again to return to keyboard
+
+### Controls
+- **Pinch** - Type or click
+- **M** - Toggle keyboard/mouse mode
+- **C** - Clear text
+- **Q** - Quit application
+
+## Technical Requirements
+
+- **Python:** 3.11 (required for MediaPipe)
+- **Dependencies:** OpenCV, MediaPipe, PyAutoGUI, NumPy
+- **Hardware:** Webcam, 4GB+ RAM
+- **OS:** Windows (batch scripts provided)
+
+## Architecture
+
+```
+Air-Typing/
+├── air_typing.py      # Main application
+├── setup.bat          # Automated setup script
+├── run.bat            # Application launcher
+├── requirements.txt   # Python dependencies
+├── README.md          # Documentation
+└── .gitignore        # Git ignore rules
+```
+
+## Development
+
+### Manual Setup
+```bash
+# Create virtual environment with Python 3.11
 py -3.11 -m venv venv311
 
-# Activate it
+# Activate environment
 venv311\Scripts\activate
 
 # Install dependencies
-pip install opencv-python mediapipe pyautogui numpy
+pip install -r requirements.txt
 
-# Run the app
+# Run application
 python air_typing.py
 ```
 
-## Why Python 3.11?
+### Key Components
+- **Hand Detection:** MediaPipe Hands solution
+- **Gesture Recognition:** Pinch distance calculation
+- **Virtual Keyboard:** OpenCV-based UI rendering
+- **System Integration:** PyAutoGUI for typing/clicking
 
-MediaPipe doesn't support Python 3.14 yet. Python 3.11 is the latest version with full MediaPipe support.
+## Troubleshooting
 
-Enjoy your air typing experience! 🎉
+| Issue | Solution |
+|-------|----------|
+| Python 3.11 not found | Install from [python.org](https://python.org/downloads/) |
+| MediaPipe won't install | Ensure Python 3.11 (not 3.14) |
+| Camera not working | Close other camera apps |
+| Hand not detected | Improve lighting, plain background |
+
+## License
+
+MIT License - Feel free to use and modify.
+
+## Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
+
+---
+
+**Built with ❤️ using MediaPipe and OpenCV**
