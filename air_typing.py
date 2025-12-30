@@ -103,15 +103,15 @@ class AirTyping:
                 
                 # Draw key text
                 if key == 'SPACE':
-                    display_text = '___'
+                    display_text = 'SPACE'
                 elif key == 'BKSP':
-                    display_text = '←'
+                    display_text = 'BACK'
                 elif key == 'ENTER':
-                    display_text = '↵'
+                    display_text = 'ENTER'
                 else:
                     display_text = key
                 
-                font_scale = 0.5 if key in ['SPACE', 'BKSP', 'ENTER'] else 0.9
+                font_scale = 0.4 if key in ['SPACE', 'BKSP', 'ENTER'] else 0.8
                 thickness = 2
                 text_size = cv2.getTextSize(display_text, cv2.FONT_HERSHEY_SIMPLEX, 
                                            font_scale, thickness)[0]
@@ -186,10 +186,10 @@ class AirTyping:
             cv2.rectangle(overlay, (0, 0), (w, header_height), (0, 0, 0), -1)
             cv2.addWeighted(overlay, 0.5, frame, 0.5, 0, frame)
             
-            # Draw mode indicator with icon
+            # Draw mode indicator with simple text
             mode_color = (0, 255, 100) if self.mode == 'keyboard' else (255, 150, 0)
-            mode_icon = "⌨" if self.mode == 'keyboard' else "🖱"
-            cv2.putText(frame, f"{mode_icon} {self.mode.upper()}", (20, 50),
+            mode_text = "KEYBOARD" if self.mode == 'keyboard' else "MOUSE"
+            cv2.putText(frame, f"Mode: {mode_text}", (20, 50),
                        cv2.FONT_HERSHEY_SIMPLEX, 1.2, mode_color, 3)
             
             # Draw keyboard in keyboard mode
@@ -244,23 +244,30 @@ class AirTyping:
                     # Check for pinch gesture
                     is_pinching = pinch_distance < self.pinch_threshold
                     
-                    # Visual pinch indicator
+                    # Visual pinch indicator - cleaner design
                     if is_pinching:
                         # Draw pinch indicator circle
                         mid_x = (index_x + thumb_x) // 2
                         mid_y = (index_y + thumb_y) // 2
-                        cv2.circle(frame, (mid_x, mid_y), 30, (0, 255, 0), 3)
-                        cv2.circle(frame, (mid_x, mid_y), 35, (0, 255, 0), 1)
-                        cv2.putText(frame, "PINCH!", (mid_x - 40, mid_y - 40),
-                                   cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+                        cv2.circle(frame, (mid_x, mid_y), 25, (0, 255, 0), 3)
+                        cv2.putText(frame, "PINCH", (mid_x - 35, mid_y - 35),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
                     
-                    # Pinch strength indicator
+                    # Pinch strength indicator - cleaner bar
                     pinch_strength = max(0, min(100, int((self.pinch_threshold - pinch_distance) / self.pinch_threshold * 100)))
                     if pinch_strength > 0:
-                        bar_width = int(200 * pinch_strength / 100)
-                        cv2.rectangle(frame, (w - 220, 20), (w - 20, 40), (40, 40, 40), -1)
-                        cv2.rectangle(frame, (w - 220, 20), (w - 220 + bar_width, 40), (0, 255, 0), -1)
-                        cv2.rectangle(frame, (w - 220, 20), (w - 20, 40), (100, 200, 255), 2)
+                        # Background bar
+                        cv2.rectangle(frame, (w - 250, 15), (w - 30, 35), (40, 40, 40), -1)
+                        cv2.rectangle(frame, (w - 250, 15), (w - 30, 35), (100, 100, 100), 2)
+                        
+                        # Strength bar
+                        bar_width = int(220 * pinch_strength / 100)
+                        color = (0, 255, 0) if pinch_strength > 70 else (0, 255, 255)
+                        cv2.rectangle(frame, (w - 250, 15), (w - 250 + bar_width, 35), color, -1)
+                        
+                        # Percentage text
+                        cv2.putText(frame, f"{pinch_strength}%", (w - 280, 30),
+                                   cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
                     
                     if self.mode == 'keyboard':
                         # Keyboard mode - type when pinching
@@ -318,22 +325,33 @@ class AirTyping:
             else:
                 # No hand detected - show helpful message
                 msg_y = h // 2 - 50
-                cv2.putText(frame, "👋 Show your hand to the camera", (w//2 - 280, msg_y),
+                cv2.putText(frame, "Show your hand to the camera", (w//2 - 250, msg_y),
                            cv2.FONT_HERSHEY_SIMPLEX, 1, (100, 200, 255), 2)
                 cv2.putText(frame, "Pinch index + thumb to type", (w//2 - 220, msg_y + 50),
                            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (200, 200, 200), 2)
             
-            # Draw controls help in bottom right
+            # Draw controls help in bottom right - cleaner design
+            help_bg_x, help_bg_y = w - 200, h - 160
+            help_bg_w, help_bg_h = 180, 140
+            
+            # Semi-transparent background for help
+            overlay = frame.copy()
+            cv2.rectangle(overlay, (help_bg_x, help_bg_y), (help_bg_x + help_bg_w, help_bg_y + help_bg_h), (0, 0, 0), -1)
+            cv2.addWeighted(overlay, 0.6, frame, 0.4, 0, frame)
+            cv2.rectangle(frame, (help_bg_x, help_bg_y), (help_bg_x + help_bg_w, help_bg_y + help_bg_h), (100, 100, 100), 1)
+            
             help_text = [
-                "Controls:",
+                "CONTROLS:",
                 "M - Mouse mode",
-                "C - Clear text",
-                "Q - Quit"
+                "C - Clear text", 
+                "Q - Quit app"
             ]
-            help_y = h - 150
+            
             for i, text in enumerate(help_text):
-                cv2.putText(frame, text, (w - 180, help_y + i * 30),
-                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200, 200, 200), 1)
+                color = (255, 255, 255) if i == 0 else (200, 200, 200)
+                weight = 2 if i == 0 else 1
+                cv2.putText(frame, text, (help_bg_x + 10, help_bg_y + 25 + i * 25),
+                           cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, weight)
             
             # Display frame
             cv2.imshow('Air Typing - MediaPipe', frame)
